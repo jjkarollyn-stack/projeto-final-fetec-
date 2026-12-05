@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FETEC - Turmas</title>
+    <link rel="stylesheet" href="turma.css">
+</head>
+
+<body>
+    <!-- topbar -->
+    <header class="topbar">
+        <button class="icon-btn menu-btn" id="btnMenu" arial-label="Abrir Menu" title="Menu">
+            <svg>
+                <!-- colocar uma imagem svg aqui -->
+            </svg>
+        </button>
+        <h1 class="brand">FETEC</h1>
+        <div class="avatar-wrap">
+            <button class="avatar-btn" id="btnAvatar" aria-label="Perfil" title="Perfil" aria-haspopup="true"
+                aria-expanded="false">AV</button>
+            <div class="avatar-menu" id="avatarMenu" hidden>
+                <button type="button" class="avatar-menu-item" data-action="perfil">Perfil</button>
+                <button type="button" class="avatar-menu-item" data-action="config">Configuração</button>
+                <hr class="avatar-menu-divider">
+                <button type="button" class="avatar-menu-item avatar-menu-logout" data-action="logout">Sair</button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="side-menu" id="sideMenu" aria-hidden="true">
+        <ul>
+            <li><a href="#" class="active">Turmas</a></li>
+            <li><a href="#">Alunos</a></li>
+            <li><a href="#">Usuários</a></li>
+            <li><a href="#">Sair</a></li>
+        </ul>
+    </nav>
+    <div class="side-menu-overlay" id="sideMenuOverlay"></div>
+
+    <main class="content">
+        <section class="turmas-header">
+            <h2>Turmas</h2>
+            <button class="icon-btn btn-add" id="btnAdd" aria-label="Adicionar Turma" title="Adicionar Turma">
+                <svg viewBox="0 0 24 24 " width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+            </button>
+        </section>
+        <ul class="turmas-list" id="turmasList"></ul>
+        <p class="empty-state" id="emptyState" > Nenhuma turma cadastrada. Clique em <strong>+</strong> para criar
+            a primeira.</p>
+    </main>
+    <!-- MODAL: Nova/ Editar Turma -->
+    <div class="modal-overlay" id="modalOverlay" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTrue">
+            <button class="modal-close" id="btnModalClose" aria-label="Fechar">
+                <svg viewBox="0 0 24 24 " width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round">
+                    <line x1="5" y1="5" x2="19" y2="19"></line>
+                    <line x1="19" y1="5" x2="5" y2="19"></line>
+                </svg>
+            </button>
+            <h3 class="modal-title" id="modalTitle">Nova turma</h3>
+            <form id="turmaForm" novalidate>
+                <input type="hidden" id="turmaId">
+                <label class="field">
+                    <span>Nome</span>
+                    <input type="text" id="inputNome" placeholder="Ex:DS" required maxlength="40">
+                </label>
+                <label class="field">
+                    <span>Série</span>
+                    <select id="inputSerie" required>
+                        <option value="1">1º</option>
+                        <option value="2">2º</option>
+                        <option value="3">3º</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span>Divisão</span>
+                    <span class="checkbox-row">
+                        <input type="checkbox" id="inputDivisao">
+                        <span class="checkbox-row-label">A/B</span>
+                    </span>
+                </label>
+
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary" id="btnSave">Salvar</button>
+                    <button type="button" class="btn-secondary" id="btnCancel">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de confirmação de exclusão -->
+    <div class="modal-overlay" id="deleteOverlay" hidden>
+        <div class="modal  modal-small" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
+            <h3 class="modal-title" id="deleteTitle">Excluir turma</h3>
+            <p class="modal-text" id="deleteText">Tem certeza que deseja excluir esta turma?</p>
+            <div class="modal-actions">
+                <button type="button" class="btn-danger" id="btnConfirmDelete">Excluir</button>
+                <button type="button" class="btn-secondary" id="btnCancelDelete">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Lista de alunos -->
+     <div class="modal-overlay" id="alunosOverlay" hidden>
+        <div class="modal"  role="dialog" aria-modal="true" aria-labelledby="alunosModalTitle">
+            <button class="modal-close" id="btnAlunosClose" aria-label="Fechar"> 
+                <!-- colocar svg aqui -->
+            </button>
+            
+            <h3 class="modal-title" id="alunosModalTitle"> Alunos</h3>
+            <ul class="turmas-list" id="alunosModalList"></ul>
+            <p class="empty-state" id="alunosEmptyState" hidden>Nenhum aluno cadastrado nesta turma.</p>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" id="btnAlunosFechar">Fechar</button>
+            </div>
+        </div>
+     </div>
+
+
+    <script src="turma.js"></script>
+</body>
+
+<!--Cadastro de alunos-->
+
+<body>
+
+  <h3 class="modal-actions" id="btnCadastrar">Cadastro de Alunos</h3>
+  <button  type="submit" class="btn-primary" id="btnCadastrar">Cadastrar</button>
+ 
+</body>
+
+    </html>
+
+
+
